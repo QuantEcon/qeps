@@ -5,7 +5,6 @@ author: "@mmcky"
 status: Accepted
 type: standard
 version: 2
-version-hash: 1043b4c  # stamped by CI; do not edit
 created: 2026-07-10
 discussion: https://github.com/QuantEcon/qeps/pull/7
 ---
@@ -89,11 +88,12 @@ renames routine, and the conventions that tooling already depends on citable.
    written in MyST; `.mystmd` names software built for the `mystmd` tool, such as a
    theme (`quantecon-theme.mystmd`), under `.{ecosystem}`.
 
-   A benchmark keeps its runs in its `.results` companion, not in the base. The base
-   holds what a run needs (its cases, any answer keys, the judge and the harness),
-   released in versions; the companion holds what runs produce, which grows with
-   every model tried. Running an evaluation then never downloads the pool of past
-   results, and the benchmark's history records changes to the benchmark, not runs.
+   A new benchmark keeps its runs in its `.results` companion, not in the base, and an
+   existing one moves them there when it is next maintained (*Migration and archival
+   policy*). The base holds what a run needs (its cases, any answer keys, the judge and
+   the harness), released in versions; the companion holds what runs produce, which
+   grows with every model tried. Running an evaluation then never downloads the pool of
+   past results, and the benchmark's history records changes to the benchmark, not runs.
    `.replay-{nn}` hosts hold only what one batch of replays needs, with as few cases
    each as keeps one case's later history from reaching another, and are archived or
    deleted once the batch is judged.
