@@ -4,7 +4,7 @@ title: Repository Naming and Types
 author: "@mmcky"
 status: Accepted
 type: standard
-version: 1
+version: 2
 version-hash: 1043b4c  # stamped by CI; do not edit
 created: 2026-07-10
 discussion: https://github.com/QuantEcon/qeps/pull/7
@@ -19,7 +19,7 @@ discussion: https://github.com/QuantEcon/qeps/pull/7
 | **Author**   | @mmcky                               |
 | **Status**   | Accepted                             |
 | **Type**     | standard                             |
-| **Version**  | 1                                    |
+| **Version**  | 2                                    |
 | **Created**  | 2026-07-10                           |
 | **Discussion** | [QuantEcon/qeps#7](https://github.com/QuantEcon/qeps/pull/7) |
 
@@ -77,6 +77,8 @@ renames routine, and the conventions that tooling already depends on citable.
    | `.companion` | public companion site of a book; the base names the work, which may span several volume repositories | `book-networks.companion`, `book-dp.companion` (for `book-dp1`, `book-dp2`) |
    | `.{lang}` | translated edition (lowercase IETF tag) | `lecture-python-programming.zh-cn`, `lecture-python-programming.fa` |
    | `.{ecosystem}` | edition or package built for a named ecosystem; a published package keeps the ecosystem's own suffix and casing (*Exemptions*) | `QuantEcon.py`, `QuantEcon.jl`, `quantecon-theme.mystmd`, `myst-markdown.nvim` |
+   | `.results` | a benchmark's run records: each run's outputs, judgements and scores, with the release of the benchmark that produced them | `benchmark-code-review.results` |
+   | `.replay-{nn}` | a disposable host that replays a benchmark's cases as pull requests, for a reviewer that runs only inside a repository (such as Copilot code review); numbered from `01` | `benchmark-code-review.replay-01` |
 
    `.myst` marks a second format, not MyST content as such. A work whose primary
    repository is already MyST takes the bare name — a lecture series is
@@ -86,6 +88,15 @@ renames routine, and the conventions that tooling already depends on citable.
    `.myst` and `.mystmd` are different suffixes. `.myst` names a work's content
    written in MyST; `.mystmd` names software built for the `mystmd` tool, such as a
    theme (`quantecon-theme.mystmd`), under `.{ecosystem}`.
+
+   A benchmark keeps its runs in its `.results` companion, not in the base. The base
+   holds what a run needs (its cases, any answer keys, the judge and the harness),
+   released in versions; the companion holds what runs produce, which grows with
+   every model tried. Running an evaluation then never downloads the pool of past
+   results, and the benchmark's history records changes to the benchmark, not runs.
+   `.replay-{nn}` hosts hold only what one batch of replays needs, with as few cases
+   each as keeps one case's later history from reaching another, and are archived or
+   deleted once the batch is judged.
 
    The `.{lang}` suffix is machine-consumed: `action-translation` locates translated
    editions by this pattern, so any change to it must be coordinated with that
@@ -177,7 +188,11 @@ Boundary rules:
 | `tool-{name}` | internal, unpublished tooling — scripts and benches that are not installable and not meant to be; a tool published to an ecosystem takes its package name instead (*Exemptions*) | either | living |
 | `contractor-{name}` | payment artifacts for an individual RA/contractor | private | per engagement |
 | `audit-{yyyy}-{mm}-{topic}` | dated point-in-time audit | public (typically) | frozen once published; archived once absorbed into a `compliance-*` ledger (see boundary rules) |
-| `benchmark-{topic}` | benchmark dataset / evaluation harness | public | living |
+| `benchmark-{topic}` | benchmark dataset / evaluation harness (+ `.results` run records, `.replay-{nn}` hosts) | either | living |
+
+A `benchmark-*` repository is private while it holds answer keys that must stay out of
+public training data, or cases from private repositories. Its `.results` and
+`.replay-{nn}` companions take the base's visibility.
 
 ### 3. Exemptions — names that are load-bearing elsewhere
 
@@ -244,6 +259,14 @@ would.
   candidate (`maintenance-`, `ops-`, `fleet-`, `bench-`, …) said better what the repo
   *is*. One cost is accepted knowingly: `workspace-` and `workshop-` differ by two
   characters, so the pair needs care in the manual's worked examples.
+- **An `evaluator-*` type for model evaluations.** Rejected: `benchmark-*` already
+  names a dataset with its evaluation harness, and a second prefix would split one
+  kind of repository by what it evaluates.
+- **Keeping a benchmark's runs in its base repository.** Rejected: the base is what
+  every run downloads, and its runs soon outweigh it (one benchmark's first round of
+  runs, on 21 of its cases, produced 577 MB of output, against 16 MB for all 79
+  cases), so every run would carry the pool of past results, and a versioned
+  benchmark's history would fill with run records.
 - **Folding conformance records into `status-*`, or de-dating `audit-*` into a living
   series.** Rejected: `status-*`'s promise is *re-run the collector, get the same
   number*, and rubric-adjudicated scores behind that prefix would launder opinion as
