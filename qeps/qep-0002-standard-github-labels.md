@@ -5,6 +5,7 @@ author: "@mmcky"
 status: Accepted
 type: standard
 version: 3
+version-hash: dec5f1b  # stamped by CI; do not edit
 created: 2026-06-17
 discussion: https://github.com/QuantEcon/meta/issues/324
 related: [6]

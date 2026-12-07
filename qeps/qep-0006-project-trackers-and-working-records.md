@@ -4,6 +4,8 @@ title: Project Trackers and Working Records
 author: "@mmcky"
 status: Accepted
 type: standard
+version: 0
+version-hash: dec5f1b  # stamped by CI; do not edit
 related: [2, 3]
 created: 2026-11-17
 discussion: https://github.com/QuantEcon/qeps/pull/44

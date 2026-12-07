@@ -15,10 +15,11 @@ need a QEP.
 | QEP | Title | Type | Status | Version |
 |-----|-------|------|--------|---------|
 | [QEP-1](qeps/qep-0001-purpose-and-process.md) | QEP Purpose and Process | process | Accepted | v4 |
-| [QEP-2](qeps/qep-0002-standard-github-labels.md) | Standard GitHub Label Set and Labelling Policy | standard | Accepted | v2 |
-| [QEP-3](qeps/qep-0003-repository-naming-and-types.md) | Repository Naming and Types | standard | Accepted | v2 |
+| [QEP-2](qeps/qep-0002-standard-github-labels.md) | Standard GitHub Label Set and Labelling Policy | standard | Accepted | v3 |
+| [QEP-3](qeps/qep-0003-repository-naming-and-types.md) | Repository Naming and Types | standard | Accepted | v3 |
 | [QEP-4](qeps/qep-0004-automation-registry-and-label-coordination.md) | Automation Registry and Label Coordination | standard | Withdrawn | v0 |
 | [QEP-5](qeps/qep-0005-code-of-ai-use.md) | Code of AI Use | standard | Accepted | v2 |
+| [QEP-6](qeps/qep-0006-project-trackers-and-working-records.md) | Project Trackers and Working Records | standard | Accepted | v0 |
 | [QEP-7](qeps/qep-0007-project-management-protocols.md) | Project Management Protocols | standard | Withdrawn | v0 |
 
 QEPs that set an ongoing rule are **maintained in place**: a substantive amendment bumps
