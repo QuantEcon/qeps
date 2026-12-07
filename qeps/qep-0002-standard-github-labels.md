@@ -4,10 +4,11 @@ title: Standard GitHub Label Set and Labelling Policy
 author: "@mmcky"
 status: Accepted
 type: standard
-version: 2
-version-hash: d101c43  # stamped by CI; do not edit
+version: 3
+version-hash: dec5f1b  # stamped by CI; do not edit
 created: 2026-06-17
 discussion: https://github.com/QuantEcon/meta/issues/324
+related: [6]
 ---
 
 # QEP-2: Standard GitHub Label Set and Labelling Policy
@@ -19,9 +20,10 @@ discussion: https://github.com/QuantEcon/meta/issues/324
 | **Author**   | @mmcky                                                             |
 | **Status**   | Accepted                                                           |
 | **Type**     | standard                                                           |
-| **Version**  | 2                                                                  |
+| **Version**  | 3                                                                  |
 | **Created**  | 2026-06-17                                                         |
 | **Discussion** | [QuantEcon/meta#324](https://github.com/QuantEcon/meta/issues/324) |
+| **Related**  | [QEP-6](qep-0006-project-trackers-and-working-records.md) — issue types and project trackers; labels classify content, types the role |
 
 ## Summary
 
@@ -206,6 +208,10 @@ deliberately few:
   Discovery is native too: `has:sub-issue` in the advanced issue search, which
   works org-wide (tooling note: legacy REST search silently ignores the
   qualifier — programmatic discovery must use the advanced search type).
+  A `Project` tracker ([QEP-6](qep-0006-project-trackers-and-working-records.md))
+  carries its type and no Type or priority label, because content labels belong
+  to the issues that do the work and its priority is declared in the projects
+  registry.
 - **Priority labels mark only the outliers.** Most work sits at the unlabelled
   default; reach for `high-priority` / `low-priority` only when an item is
   genuinely off-centre *for the repo* — a milestone doesn't re-centre the
@@ -247,10 +253,14 @@ were routinely stale:
 
 Dependencies are for **hard blocks only** — the UI renders one as a blocker,
 which overstates "should ideally follow"; soft ordering belongs to sub-issue
-order or the parent's body. A blocker that **is not an issue** — a pending
-decision, a named person's availability — has no native representation: record
-it as a **"Blocked by: …"** first line in the issue body, so a deliberately
-parked issue reads as parked rather than neglected, and ages visibly.
+order alone, since a tracker body states no order. A wait on an issue,
+including a choice recorded as a `Decision`, is a native blocked-by dependency;
+a wait on a person, for work in a project, is the tracker's
+`Needs from a person:` line; and a wait with no native representation, such as
+a release, is a **"Blocked by: …"** first line in the issue body. Within a
+project, [QEP-6](qep-0006-project-trackers-and-working-records.md) says where a
+wait that concerns one step is written. Each keeps a deliberately parked issue
+reading as parked rather than neglected, and lets it age visibly.
 
 Only **`do-not-merge`** survives as a workflow label, for the genuine case of a
 PR that *looks* mergeable (even approved) but must be held.
@@ -260,8 +270,8 @@ PR that *looks* mergeable (even approved) but must be held.
 | Not a label | Use instead |
 |---|---|
 | `medium-priority` | no label: unlabelled is the middle |
-| project / grouping labels (a recurring program like `reading-group-*`, a one-shot campaign like a tech-debt audit) | **Milestones** |
-| umbrella / tracking issues | native **sub-issues**; the parent carries no Type (see the policy above) |
+| project / grouping labels (a recurring program like `reading-group-*`, a one-shot campaign like a tech-debt audit) | a **`Project`** tracker ([QEP-6](qep-0006-project-trackers-and-working-records.md)); milestones group a repository's releases, since a milestone cannot span repositories |
+| umbrella / tracking issues | native **sub-issues**; the parent carries no Type label (see the policy above) |
 | per-tool diagnostic labels (`colab`, …) | `build-failure` |
 | `testing` | `infrastructure` or `maintenance`; test work is not its own Type |
 | PR lifecycle | native GitHub, as above |
