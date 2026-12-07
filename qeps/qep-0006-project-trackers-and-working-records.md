@@ -98,8 +98,8 @@ project, even when its code lives in another project's repository, so that each 
 has one tracker.
 
 A sub-issue of a project is a work item whatever its type. `Task` is the type for work
-written for the project. An issue the project adopts from a reporter keeps the
-reporter's text, and need not be given a type.
+written for the project. An issue the project adopts from a reporter need not be given
+a type.
 
 - **The sub-issue list is the plan,** kept in plan order. Completed items keep their
   place, so the list still reads as the plan. An item the goal no longer needs, dropped
@@ -107,10 +107,12 @@ reporter's text, and need not be given a type.
   because a closed sub-issue counts as done and an open one reads as ready.
 - **An issue belongs to a project only if the goal cannot be met without it.** An issue
   outside every project is normal and needs no parent.
-- **What is ready is never written down.** Every open sub-issue with nothing open
-  blocking it is ready, and ready items may be worked at the same time. List order is
-  priority, not a queue: whoever is free takes the first ready item that nobody has
-  claimed. A written "next" line goes stale the first time the list is reordered.
+- **What is ready is never written down.** An open sub-issue is ready unless an open
+  item blocks it, or its body holds an unmet wait: a `Blocked by:` line, or a
+  `Waits for:` line on every step it has left. Ready items may be worked at the same
+  time. List order is priority, not a queue: whoever is free takes the first ready
+  item that nobody has claimed. A written "next" line goes stale the first time the
+  list is reordered.
 - **An item in flight shows who has it.** Before starting, a person assigns
   themselves; a session that shares an account opens a draft pull request whose title
   names the task, and the step where it has steps. An item with an assignee, or an
@@ -123,8 +125,9 @@ reporter's text, and need not be given a type.
 
 When one item cannot start until another closes, that is recorded as a native
 blocked-by dependency, never in prose, so that people and tooling read the same link.
-Inside a task, a wait that holds one step and not the rest is written in that step
-instead (see *Steps*), because a dependency would show the whole task as blocked.
+A wait that holds only one step of a task, or that waits on one step of another task,
+is written in the step instead (see *Steps*), because a dependency blocks the whole
+task until the whole other task closes.
 
 A dependency exists only where the waiting item cannot start without something the
 other produces: a ruling, a document, a release. Touching the same files, or a
@@ -155,12 +158,16 @@ A `Task` is one outcome, and an outcome may take several pull requests. Each is 
   pull request is open, and done when it merges.
 - **A step that must wait says what it waits for** in its own `Waits for:` line,
   naming the item and step, or the event, so that tooling can tell when the step is
-  ready. A dependency is used only where everything left in the task waits, which in a
-  task with one step is any wait on an item, because a dependency shows the whole task
-  as blocked while another of its steps is ready, and clears only when the whole
-  blocking task closes. The cost is that a wait kept in a step does not show on the
-  tracker. A task without steps writes a wait on an event, such as a release, as its
-  `Blocked by:` first line.
+  ready. A wait on an item or a step is met when the item closes or the step merges; a
+  line naming an event is deleted once the event has happened.
+- **A dependency is used only where everything left in the task waits for another item
+  to close.** A wait on one step of another task stays in a `Waits for:` line even when
+  it holds the whole task, because a dependency clears only when the whole blocking
+  task closes, and two tasks that each wait on a step of the other would then block
+  each other for good. A dependency would also show the whole task as blocked while
+  another of its steps is ready. The cost is that a wait kept in a step does not show
+  on the tracker. A task without steps writes such a wait, or a wait on an event such
+  as a release, as its `Blocked by:` first line.
 - **A step keeps its number.** A new step takes the next free number, and order is the
   list's, so that a pull request's title always names the same step.
 - **A choice found while working is listed in the step's pull request,** for the
@@ -259,9 +266,11 @@ visible in one list.
 
 ### The body
 
-An issue body follows the shape for its type in *Appendix: the shapes*, and
-contains nothing else, so that a reader finds each kind of fact in the same place on
-every issue.
+An issue body follows the shape for its type in *Appendix: the shapes*, and contains
+nothing else beyond a line another QEP requires, such as the `Automated-by:` line of
+[QEP-2](qep-0002-standard-github-labels.md), so that a reader finds each kind of fact
+in the same place on every issue. An issue adopted from a reporter is the exception:
+it keeps the reporter's text.
 
 A project's goal says what the project serves as well as what it delivers: the outcome,
 then what depends on it. A short page is enough to plan from, but shows what the work
@@ -538,7 +547,7 @@ them, and any decision they share.
 
 <!-- qep-appendix: shape-task -->
 ```markdown
-Blocked by: [an event that is not an issue, such as a release]   ← optional
+Blocked by: [a wait no dependency can show, such as a release]   ← optional
 **Outcome:** [what changes, and for whom]
 
 **Done when**

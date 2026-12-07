@@ -252,12 +252,14 @@ were routinely stale:
 
 Dependencies are for **hard blocks only** — the UI renders one as a blocker,
 which overstates "should ideally follow"; soft ordering belongs to sub-issue
-order alone, since a tracker body states no order. A wait on a choice is a
-blocked-by dependency on its `Decision`; a wait on a person, for work in a
-project, is the tracker's `Needs from a person:` line
-([QEP-6](qep-0006-project-trackers-and-working-records.md)); any other wait is
-a **"Blocked by: …"** first line in the issue body. Each keeps a deliberately
-parked issue reading as parked rather than neglected, and lets it age visibly.
+order alone, since a tracker body states no order. A wait on an issue,
+including a choice recorded as a `Decision`, is a native blocked-by dependency;
+a wait on a person, for work in a project, is the tracker's
+`Needs from a person:` line; and a wait with no native representation, such as
+a release, is a **"Blocked by: …"** first line in the issue body. Within a
+project, [QEP-6](qep-0006-project-trackers-and-working-records.md) says where a
+wait that concerns one step is written. Each keeps a deliberately parked issue
+reading as parked rather than neglected, and lets it age visibly.
 
 Only **`do-not-merge`** survives as a workflow label, for the genuine case of a
 PR that *looks* mergeable (even approved) but must be held.
