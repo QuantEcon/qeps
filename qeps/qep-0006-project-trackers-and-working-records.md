@@ -2,7 +2,7 @@
 qep: 6
 title: Project Trackers and Working Records
 author: "@mmcky"
-status: Draft
+status: Accepted
 type: standard
 related: [2, 3]
 created: 2026-11-17
@@ -16,7 +16,7 @@ discussion: https://github.com/QuantEcon/qeps/pull/44
 | **QEP**      | 6                                                                  |
 | **Title**    | Project Trackers and Working Records                               |
 | **Author**   | @mmcky                                                             |
-| **Status**   | Draft                                                              |
+| **Status**   | Accepted                                                           |
 | **Type**     | standard                                                           |
 | **Created**  | 2026-11-17                                                         |
 | **Related**  | [QEP-2](qep-0002-standard-github-labels.md) — labels classify the content of an issue, types its role; [QEP-3](qep-0003-repository-naming-and-types.md) — a `project-*` repository keeps its plan in its tracker |
