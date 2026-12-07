@@ -169,7 +169,7 @@ Boundary rules:
 - **`dashboard-*` reports what machines observe; `compliance-*` records what a rubric
   adjudicates.** Litmus test: a script with no human judgment could produce the
   number → `dashboard-`; publication requires reviewing findings, or the repo recommends
-  anything → `compliance-`. Adjudicated numbers never appear on a dashboard. Facts a
+  anything → `compliance-`. Adjudicated numbers never appear on a `dashboard-*` site. Facts a
   person declares, such as the list of what is measured, may sit beside the numbers as
   configuration changed only by review, but are never shown as measured.
 - **A `dashboard-*` repo is a dashboard; what serves dashboards is not.** Shared
