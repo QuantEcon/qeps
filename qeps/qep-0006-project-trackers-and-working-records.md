@@ -444,43 +444,6 @@ Wherever it lives:
   say.
 - **The next session verifies it against the code** before relying on it.
 
-## Amendments to QEP-2
-
-Carried here until acceptance, then applied to
-[QEP-2](qep-0002-standard-github-labels.md) as a substantive amendment in the
-landing pull request.
-
-1. **Labelling policy, *A sub-issue parent is structure, not work*.** Add: a `Project`
-   carries its type and no Type or priority label, because content labels belong to the
-   issues that do the work and its priority is declared in the projects registry. In
-   *What we deliberately don't label*, the row for umbrella / tracking issues says "the
-   parent carries no Type label", since the parent may now carry an issue type.
-2. **The one behavioural change.** In the sentence before it, soft ordering belongs to
-   sub-issue order alone, since a tracker body no longer states an order. Replace the
-   sentence beginning "A blocker that is not an issue": a wait on a choice is a
-   blocked-by dependency on its `Decision`; a wait on a person, for work in a project,
-   is the tracker's `Needs from a person:` line; a "Blocked by: …" first line in a body
-   is used only for any other wait. Each keeps a deliberately parked issue reading as
-   parked rather than neglected.
-3. **What we deliberately don't label.** Replace the row for project / grouping
-   labels, which points to Milestones: a campaign or a recurring programme of work is a
-   `Project`; milestones group a repository's releases, since a milestone cannot span
-   repositories.
-
-## Amendments to QEP-3
-
-Carried here until acceptance, then applied to
-[QEP-3](qep-0003-repository-naming-and-types.md) as a substantive amendment in the
-landing pull request.
-
-1. **Type registry, Operations.** In the `project-{name}` row, "planning and decision
-   home for an initiative or program: roadmap, decision register, research, reports"
-   becomes "planning and decision home for an initiative or program: its tracker and
-   `Decision` issues, research, reports", since a plan and its decisions live in issues
-   and no repository keeps a roadmap or decision register. In the `task-{name}` row,
-   "work tracking stays in GitHub Projects" becomes "work tracking stays in tracker
-   issues".
-
 ## Alternatives considered
 
 - **A tracker for people and a records folder for agents.** The design this QEP

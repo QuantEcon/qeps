@@ -4,10 +4,10 @@ title: Repository Naming and Types
 author: "@mmcky"
 status: Accepted
 type: standard
-version: 2
-version-hash: f54a0c5  # stamped by CI; do not edit
+version: 3
 created: 2026-07-10
 discussion: https://github.com/QuantEcon/qeps/pull/7
+related: [6]
 ---
 
 # QEP-3: Repository Naming and Types
@@ -19,9 +19,10 @@ discussion: https://github.com/QuantEcon/qeps/pull/7
 | **Author**   | @mmcky                               |
 | **Status**   | Accepted                             |
 | **Type**     | standard                             |
-| **Version**  | 2                                    |
+| **Version**  | 3                                    |
 | **Created**  | 2026-07-10                           |
 | **Discussion** | [QuantEcon/qeps#7](https://github.com/QuantEcon/qeps/pull/7) |
+| **Related**  | [QEP-6](qep-0006-project-trackers-and-working-records.md) — where a project's plan and decisions live |
 
 ## Summary
 
@@ -142,11 +143,11 @@ runs or what starts it (`task-backups`, not `workflow-backups` or `cron-backups`
 
 | Prefix | Meaning | Visibility | Lifecycle |
 |---|---|---|---|
-| `project-{name}` | planning and decision home for an initiative or program: roadmap, decision register, research, reports; no production code (may carry a minimal command bench — see boundary rules) | private | goal-scoped — lives and dies with its goal (initiatives end; programs run long) |
+| `project-{name}` | planning and decision home for an initiative or program: its tracker and `Decision` issues ([QEP-6](qep-0006-project-trackers-and-working-records.md)), research, reports; no production code (may carry a minimal command bench — see boundary rules) | private | goal-scoped — lives and dies with its goal (initiatives end; programs run long) |
 | `workspace-{collection}` | cross-repo operating bench for a repo family: manifest + runner, humans executing across the set; never vendors content | private | fleet-scoped — persists as long as the family, and outlives every project that passes through it |
 | `status-{domain}` | machine-updated dashboard of facts about a domain: collector + versioned data + Pages site | public (typically) | domain-scoped — outlives any project |
 | `reporter-{name}` | read-only automation that observes org or web state and writes reports, digests or dashboard-adjacent narrative; needs read scopes (plus issue/PR comment) only | either | ongoing |
-| `task-{name}` | automation with write access to org resources, executing recurring org chores (backups, archival sweeps); the machinery that does a chore, not a task tracker — work tracking stays in GitHub Projects | either | ongoing |
+| `task-{name}` | automation with write access to org resources, executing recurring org chores (backups, archival sweeps); the machinery that does a chore, not a task tracker — work tracking stays in tracker issues | either | ongoing |
 | `compliance-{domain}` | standing record of a domain's conformance with a named standard: rubric + runbook, findings and scores re-measured in place per pass; versioned history seeded from each absorbed audit | public (typically) | standard-scoped — durable while the standard is enforced |
 | `action-{name}` | reusable GitHub Action consumed by other repos via `uses:` | public | ongoing |
 
