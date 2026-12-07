@@ -257,7 +257,7 @@ blocked-by dependency on its `Decision`; a wait on a person, for work in a
 project, is the tracker's `Needs from a person:` line
 ([QEP-6](qep-0006-project-trackers-and-working-records.md)); any other wait is
 a **"Blocked by: …"** first line in the issue body. Each keeps a deliberately
-parked issue reading as parked rather than neglected, and ageing visibly.
+parked issue reading as parked rather than neglected, and lets it age visibly.
 
 Only **`do-not-merge`** survives as a workflow label, for the genuine case of a
 PR that *looks* mergeable (even approved) but must be held.
