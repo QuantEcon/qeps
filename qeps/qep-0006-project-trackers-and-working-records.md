@@ -4,9 +4,9 @@ title: Project Trackers and Working Records
 author: "@mmcky"
 status: Draft
 type: standard
-related: [2]
+related: [2, 3]
 created: 2026-11-17
-discussion: https://github.com/QuantEcon/qeps/pull/18
+discussion: https://github.com/QuantEcon/qeps/pull/44
 ---
 
 # QEP-6: Project Trackers and Working Records
@@ -19,8 +19,8 @@ discussion: https://github.com/QuantEcon/qeps/pull/18
 | **Status**   | Draft                                                              |
 | **Type**     | standard                                                           |
 | **Created**  | 2026-11-17                                                         |
-| **Related**  | [QEP-2](qep-0002-standard-github-labels.md) — labels classify the content of an issue, types its role |
-| **Discussion** | [QuantEcon/qeps#18](https://github.com/QuantEcon/qeps/pull/18) — the earlier draft and its review |
+| **Related**  | [QEP-2](qep-0002-standard-github-labels.md) — labels classify the content of an issue, types its role; [QEP-3](qep-0003-repository-naming-and-types.md) — a `project-*` repository keeps its plan in its tracker |
+| **Discussion** | [QuantEcon/qeps#44](https://github.com/QuantEcon/qeps/pull/44) — the draft, its evidence and its review |
 
 ## Summary
 
@@ -32,8 +32,9 @@ knowledge. It rests on one idea: every fact has one home.
   same one, and it is short enough to take in at a glance.
 - **A repository keeps no second record beside the tracker:** no plan files, decision
   registers or session logs.
-- **The only notes a working session leaves behind are one handover file,** which lives
-  on the work branch and never reaches the default branch.
+- **The only notes a working session leaves behind are one handover:** the pull
+  request's description, or a file on the work branch that never reaches the default
+  branch.
 
 ## Motivation
 
@@ -82,9 +83,12 @@ issue is about: a work item that fixes a defect is a `Task` with the `bug` label
 How an issue closes depends on what it is:
 
 - **A work item with no sub-issues and no steps may close automatically,** when a pull
-  request or commit that references it merges.
+  request or commit that closes it with a closing keyword merges.
 - **A `Project`, a `Decision`, and any work item that has sub-issues or steps are
   closed by a person,** because a merge cannot tell whether a goal has been met.
+- **An issue that closes without its outcome is closed as not planned,** or as a
+  duplicate of the issue that replaces it, so that only finished work reads as
+  completed.
 
 ### A project is one tracker issue
 
@@ -95,7 +99,7 @@ has one tracker.
 
 A sub-issue of a project is a work item whatever its type. `Task` is the type for work
 written for the project. An issue the project adopts from a reporter keeps the
-reporter's text, and need not be retyped.
+reporter's text, and need not be given a type.
 
 - **The sub-issue list is the plan,** kept in plan order. Completed items keep their
   place, so the list still reads as the plan. An item the goal no longer needs, dropped
@@ -108,16 +112,19 @@ reporter's text, and need not be retyped.
   priority, not a queue: whoever is free takes the first ready item that nobody has
   claimed. A written "next" line goes stale the first time the list is reordered.
 - **An item in flight shows who has it.** Before starting, a person assigns
-  themselves; a session that shares an account opens a draft pull request that names
-  the task and step. An item with an assignee or an open linked pull request is taken.
-  A claim that has gone quiet may be taken over after a comment on the item.
+  themselves; a session that shares an account opens a draft pull request whose title
+  names the task, and the step where it has steps. An item with an assignee, or an
+  open pull request that names it, is taken. A claim that has gone quiet may be taken
+  over after a comment on the item.
 - **Sequence is never encoded in a title.** Re-ordering moves an item and never renames
   it. Titles state outcomes.
 
 ### Constraints are dependencies
 
-When one item must wait for another, that is recorded as a native blocked-by
-dependency, never in prose, so that people and tooling read the same link.
+When one item cannot start until another closes, that is recorded as a native
+blocked-by dependency, never in prose, so that people and tooling read the same link.
+Inside a task, a wait that holds one step and not the rest is written in that step
+instead (see *Steps*), because a dependency would show the whole task as blocked.
 
 A dependency exists only where the waiting item cannot start without something the
 other produces: a ruling, a document, a release. Touching the same files, or a
@@ -133,10 +140,11 @@ the later item waits, and says what it waits for.
 A `Task` is one outcome, and an outcome may take several pull requests. Each is a
 **step**, listed in the task's body with what it delivers and the check that ends it.
 
-- **One step is one pull request.** Its title starts with the task and the step, as in
-  `cli#37 S1: …`, and its description mentions the task without a closing keyword. A
-  closing keyword would close the task while steps remain, so GitHub's own link from a
-  pull request to an issue cannot be used here.
+- **One step is one pull request.** Its title starts with the task's reference and the
+  step, as in `#37 S1: …`, or `Owner/repo#37 S1: …` from another repository, because
+  tooling finds a task's steps by that title. Its description mentions the task without
+  a closing keyword. A closing keyword would close the task while steps remain, so
+  GitHub's own link from a pull request to an issue cannot be used here.
 - **Which steps are done is never written in the body.** It is read from the task's
   pull requests, found by that title, in the same way that what is ready is read from
   the sub-issue list.
@@ -145,17 +153,22 @@ A `Task` is one outcome, and an outcome may take several pull requests. Each is 
 - **A step may name the files it may touch,** where that is what limits its scope.
 - **Steps run in order unless a step says otherwise.** A step is under way while its
   pull request is open, and done when it merges.
-- **A step that must wait says what it waits for,** in its own line, naming the item
-  and the step it waits on. A wait usually holds one step and not the whole task, and
-  a dependency would show the task as blocked while another of its steps is ready.
-- **A dependency is used only where everything left in the task waits.** A task with
-  one step always uses one. Dependency links are task-grained, and that has a cost on
-  both sides: a wait kept in a step does not show on the tracker, and a link clears
-  only when the whole blocking task closes. A wait for an event that is not an item
-  closing, such as a release, is written in the step.
+- **A step that must wait says what it waits for,** in its own `Waits for:` line,
+  naming the item and the step it waits on, so that tooling can tell when the step is
+  ready. A wait usually holds one step and not the whole task, and a dependency would
+  show the task as blocked while another of its steps is ready.
+- **A dependency is used only where everything left in the task waits.** In a task
+  with one step, a wait on an item is always a dependency. Dependency links are
+  task-grained, and that has a cost on both sides: a wait kept in a step does not show
+  on the tracker, and a link clears only when the whole blocking task closes. A wait
+  for an event that is not an item closing, such as a release, is written in the step,
+  or in a task without steps as the body's `Blocked by:` first line.
+- **A step keeps its number.** A new step takes the next free number, and order is the
+  list's, so that a pull request's title always names the same step.
 - **A choice found while working is listed in the step's pull request,** for the
-  decider to rule on, and is written into the task once ruled. A session does not
-  settle it by guessing.
+  project's owner to rule on in review, and is written into the task once ruled. It
+  becomes a `Decision` only if other work must wait for it. A session does not settle
+  it by guessing.
 
 A step is not made into a task of its own to keep bodies short. One task for each pull
 request multiplies issues and dependencies until tracking them is more work than the
@@ -172,15 +185,19 @@ each end in a check that no single item states.
 - **A phase is a `Task` that has its own sub-issues.** Its title names the phase's
   outcome and its done-when is the check that ends it, so the check is written once and
   membership is the parent link. No separate type is needed.
-- **Only a phase has sub-issues.** A task's pull requests are steps in its body, and a
-  phase never holds another phase, so that a task with sub-issues always means a phase.
+- **Among work items, only a phase has sub-issues.** A task's pull requests are steps
+  in its body, so that a task with sub-issues always means a phase. A phase never holds
+  another phase, so that readiness and progress are read at most two levels below the
+  tracker.
 - **Phases are not described in the tracker body, and milestones do not mark them.** A
   table in the body says which phases exist but not what each holds, and it drifts when
   the list is reordered. A milestone cannot span repositories.
 - **A wait is a dependency on the item that produces what is waited for.** Where
   everything in a phase waits, the dependency is on the phase, and it holds every item
   under it. Tooling treats an item as blocked when it or its phase is blocked.
-- **What is ready is read through a phase** to the items inside it.
+- **What is ready, and progress, are read through a phase** to the items inside it.
+  The items count and the phase task does not, so a project's progress moves as its
+  items close rather than once a phase.
 
 ### Decisions
 
@@ -189,10 +206,14 @@ cannot be settled in the working session where it comes up, or one that someone 
 than the person doing the work must make.
 
 - **Its assignee is the decider.**
+- **It is a sub-issue of the project that waits on it,** or of the programme's front
+  door where more than one project does, so that it holds its place in the plan it
+  blocks.
 - **Work that cannot start before the choice is blocked by it,** with a native
   dependency.
 - **The ruling is the decider's own comment,** and the issue is closed when it is
-  posted. An agent never writes a ruling.
+  posted. An agent never writes a ruling, so that every ruling is one a person made and
+  answers for.
 - **A reversal is a new `Decision`,** so the earlier ruling stays readable as it was
   made.
 
@@ -202,20 +223,26 @@ Two kinds of choice need no `Decision`:
   pull request that applies it.
 - **A choice that nothing waits on yet** may be written as an **open choice** in the
   task where it will first matter, with its options and a recommendation. It is raised
-  with the decider when that task is picked up, and it becomes a `Decision` only if
-  work has to wait for it. Opening an issue for every foreseeable choice buries the
-  ones that block work.
+  with the project's owner when that task is picked up, and it becomes a `Decision`
+  only if work has to wait for it. Opening an issue for every foreseeable choice buries
+  the ones that block work.
+
+Nor does a choice found while working on a step, which is ruled in that step's pull
+request unless other work must wait for it (see *Steps*).
 
 ### Programmes, and combining projects
 
 The organisation keeps one **projects registry**: a single reviewed list of its
-projects, recording for each its tracker, stage, priority, dates and programme.
+projects, recording for each its tracker, owner, stage, priority, dates and programme.
 
 A **programme** is a named group of projects, declared in that registry and not as an
-issue type. A programme may have one ordinary, untyped issue as its front door; the
-registry identifies it. The front door's sub-issues are the member trackers, and any
-`Decision` that more than one of them waits on. It holds no work items, and its body
-follows the front door shape.
+issue type. The registry is the home of its membership. A programme may have one
+ordinary, untyped issue as its front door; the registry identifies it. The front door's
+sub-issues are the member trackers, in the order a reader should take them, and any
+`Decision` that more than one of them waits on. Where that list and the registry
+differ, the registry holds and tooling reports the difference, so that a reader can
+navigate from the front door without its list becoming a second home. A front door
+holds no work items, and its body follows the front door shape.
 
 Projects whose tasks routinely block one another are **combined into one project**
 instead of being coordinated across trackers, because dependencies inside one plan are
@@ -223,28 +250,34 @@ visible in one list.
 
 ### Planning values
 
-- **Stage, priority and dates are declared once, in the organisation's projects
-  registry,** and not on the issue, so that each value has one reviewed home and no
-  two readers can see different ones.
+- **A project's owner, stage, priority and dates are declared once, in the
+  organisation's projects registry,** and not on the issue, so that each value has one
+  reviewed home and no two readers can see different ones. The tracker's assignee is
+  not the owner.
 - **A phase's target date, where one is needed, is declared there too,** against the
   phase's task. The registry never lists which items a phase holds; that is the parent
   link.
 - **Health, meaning whether a project is on track, is observed from its activity and
-  never declared,** because a value set by hand goes stale without anyone noticing.
-- **The owner of a project is the tracker's assignee.** A project tracker has exactly
-  one.
+  never declared,** because a value set by hand goes stale without anyone noticing. Its
+  activity is an item closed as completed, a step's pull request merged, a comment on
+  the tracker, or a re-check of the status block. Counting closed items alone would
+  miss a task with steps, which closes once at the end. The status block's `Risk:` line
+  is the owner's reason for a problem, not a health value.
 
 ### The body
 
 An issue body follows the shape for its type in *Appendix: the shapes*, and
-contains nothing else. A person should be able to read it without scrolling.
+contains nothing else, so that a reader finds each kind of fact in the same place on
+every issue.
 
 A project's goal says what the project serves as well as what it delivers: the outcome,
 then what depends on it. A reader can plan from a short page, and cannot tell from one
 what the work is for unless the goal says so.
 
 A project's done-when carries every check that ends it. A body is made short by
-removing what has a home elsewhere, never by cutting checks.
+removing what has a home elsewhere, never by cutting checks. A project with no planned
+end, such as standing upkeep, writes under **Done when** the condition on which it would
+be wound up, so that every project says what would end it.
 
 There is no word limit. A body holds what its shape allows and no more. Tooling may
 warn when a body contains text that has a home elsewhere, such as a dated account of
@@ -256,8 +289,8 @@ Tracker bodies used to fill up with other kinds of text. Each has a home elsewhe
 | Never in a tracker body | Where it already lives |
 |---|---|
 | A work list, a numbered sequence, checkboxes | the sub-issue list |
-| What is next, in flight or blocked | derived from the list, its dependencies and linked pull requests |
-| Progress counts, stage, priority, dates, owner | the sub-issue list, the registry, the assignee |
+| What is next, in flight or blocked | derived from the list, its dependencies and the pull requests that name its items |
+| Progress counts, owner, stage, priority, dates | the sub-issue list, the registry |
 | What merged or was ruled, and when | the pull requests, the issue timeline, the `Decision` |
 | Background, findings, analysis | `docs/` or `research/` in a repository (see *Working records*); the body may link to it |
 | Steps, context and acceptance for one task | that `Task` |
@@ -280,31 +313,41 @@ reads the date:
 ## Where we stand (verified YYYY-MM-DD)
 ```
 
-Under it are at most two lines:
+Under it are at most two labels, each written in bold as in the Project shape, because
+tooling reads what follows them:
 
 - **`Risk:`** why the project is off track. Present only when it is.
-- **`Needs from a person:`** what the project waits on from a person, as an issue
-  reference, who, and a few words, or "none". Several entries are written one to a
-  line. It is not the list of blocked items, which the dependencies show.
+- **`Needs from a person:`** what the project waits on from a person: an issue
+  reference, who, and a few words, or "none". Each entry is one line that starts with
+  the label, so that entries can be counted without reading them. An issue in another
+  repository is written `Owner/repo#N`. It is not the list of blocked items, which the
+  dependencies show.
 
 These are the only two facts about a project's state that cannot be worked out from
-its sub-issues. The body may also carry one line, `Registry:`, linking to the project's
-registry entry, so that a reader can find its stage, priority and dates. The owner is
-the assignee, which the page shows.
+its sub-issues. The body may also carry one line, `Registry:`, giving the project's
+slug in the registry, linked to its published page where it has one, so that a reader
+can find its owner, stage, priority and dates. The line names the slug because the
+slug is the project's stable identity, where any link may move.
 
 The date changes only when the owner has re-checked the block. A tracker whose
-sub-issues are moving needs no new date.
+sub-issues are moving needs no new date, so tooling flags an old date only on a tracker
+where none of the activity in *Planning values* has moved.
 
 ### Comments
 
 Comment when a person needs to read something.
 
-One comment is required. When `Risk` appears or changes, or `Needs from a person` newly names a
-person, post one short comment that mentions whoever must act. An edit to a body
-notifies nobody.
+One comment on the tracker is required. When `Risk` appears or changes, or `Needs from
+a person` newly names a person, post one short comment that mentions whoever must act.
+An edit to a body notifies nobody.
 
 A thread never carries session reports, revision logs or pasted bodies. The one
 exception is a handover for work that has no branch (see *Handover*).
+
+Nor does it carry a project's working rules. A rule for the repository is in
+`AGENTS.md` or the document it links, a constraint on one step is in that step, and
+this QEP's own rules are not restated, because a comment nobody updates drifts from the
+steps it repeats.
 
 ### Working records
 
@@ -323,8 +366,8 @@ knowledge has one home instead:
 | Plans, state, what is next | the tracker and its sub-issues | No plan, roadmap, state or next-steps file. |
 | Ideas not yet scheduled | an issue with no parent, or nothing | No backlog file. |
 | Decisions | the `Decision`, and the commit or code comment that applies it | No decision register. |
-| Handover between sessions | the pull request's description, or `.qe/HANDOVER.md` on the work branch | See *Handover*. |
-| Configuration a tool reads about the repository | `.qe/{tool}/`, a folder for each tool | Reviewed like any other file. See below. |
+| Handover between sessions | the pull request's description, `.qe/HANDOVER.md` on the work branch, or a comment where there is no branch | See *Handover*. |
+| Configuration a tool reads about the repository | `.qe/{tool}/`, a folder for each tool | Reviewed like any other file. See *Configuration in `.qe/`*. |
 
 The reason for the table is that an agent cannot tell a stale note from a rule in
 force. These rules follow:
@@ -345,14 +388,19 @@ force. These rules follow:
 - **A linked document makes sense alone.** A rule is complete where it is stated, with
   any definition it needs beside it, and does not point "above" or "below" to text in
   another file.
-- **Which rules a repository keeps is for its owner to decide.**
+- **Text another QEP requires verbatim is carried as that QEP gives it,** even where
+  it cites its source or states no reason, so that every repository carries the same
+  words.
+- **Beyond that, which rules a repository keeps is for its owner to decide,** because
+  the owner answers for the repository.
 - **What the code must always do is a test,** not a note. A safety rule that no test,
-  check or branch rule enforces stays written in `AGENTS.md`, and gains a check where
-  one is cheap.
+  check or branch rule enforces stays written as a rule, in `AGENTS.md` or the document
+  for that work, and gains a check where one is cheap.
 - **Why a surprising choice was made is a comment at the code it explains,** and the
   message of the commit that made it.
-- **Earlier notes and decisions are context, not constraints.** Where the code or the
-  task points to a better choice, an agent proposes it.
+- **Earlier notes and decision records are context, not constraints.** A ruled
+  `Decision` stands until a new one reverses it. Where the code or the task points to a
+  better choice, an agent proposes it.
 
 ### Configuration in `.qe/`
 
@@ -364,7 +412,9 @@ for the next session is a working record, and a file a tool parses is configurat
 Each tool keeps its configuration in a folder of its own, `.qe/{tool}/`, named for the
 tool that reads it. Two tools then never contend for one file name, and a reader can
 tell which tool a file belongs to and where to look for what it means. The top level of
-`.qe/` is kept for what this QEP defines, which is the handover file.
+`.qe/` is kept for what this QEP defines: the handover file and any scripts that travel
+with it (see *Handover*). None of them reaches the default branch, so there `.qe/`
+holds tool folders alone.
 
 ### Handover
 
@@ -372,20 +422,22 @@ A session that stops with work unfinished leaves a handover for the next session
 one home:
 
 - **Where the work has a pull request, its description is the handover.** A description
-  cannot reach the default branch, and a second copy in a file drifts from it.
+  never becomes a file on the default branch, and a second copy in a file drifts from
+  it.
 - **Where the work has a branch and no pull request, or must travel without GitHub, it
   is one file, `.qe/HANDOVER.md`, on that branch.** The file travels with the branch, so
   a session on another machine can pick the work up without access to anything else. It
-  never reaches the default branch, and a check enforces that: a rule to tidy working
-  records by hand was already in place, and no repository followed it.
+  never reaches the default branch, and a check enforces that, because a tidy left to
+  be done by hand goes undone.
 - **Work that has no branch** hands over in a comment on its `Task` or `Decision`.
 
 Wherever it lives:
 
 - **It holds** the task, what is done, what is under way, what failed and the next
   step, briefly. A file may also be a work order for another machine, with its scripts
-  beside it in `.qe/`.
-- **It is overwritten each session,** never appended, so it describes the present.
+  beside it in `.qe/`, which leave the branch with it.
+- **It is rewritten each session,** never appended to, so it describes the present. In
+  a pull request's description, only the handover is rewritten.
 - **One session works a branch at a time,** so the handover has one writer.
 - **Results that must last** move to `research/` before the merge.
 - **It does not track the project.** What is ready for the project is the tracker's to
@@ -398,18 +450,36 @@ Carried here until acceptance, then applied to
 [QEP-2](qep-0002-standard-github-labels.md) as a substantive amendment in the
 landing pull request.
 
-1. **Labelling policy, `question` versus `discuss`.** Add: `discuss` is never applied to
-   a `Decision`, whose type already says a decision is to be made.
-2. **Labelling policy, *A sub-issue parent is structure, not work*.** Add: a `Project`
-   carries its type and no Type label, because content labels belong to the issues that
-   do the work.
-3. **The one behavioural change.** Replace the sentence beginning "A blocker that is not
-   an issue": a wait on a choice is a blocked-by dependency on its `Decision`; a wait on
-   a person is the tracker's `Needs from a person:` line; a "Blocked by: …" first line in a body is
-   used only for a wait that is neither.
-4. **What we deliberately don't label.** Replace the row for project / grouping
+1. **Labelling policy, *A sub-issue parent is structure, not work*.** Add: a `Project`
+   carries its type and no Type or priority label, because content labels belong to the
+   issues that do the work and its priority is declared in the projects registry. In
+   *What we deliberately don't label*, the row for umbrella / tracking issues says "the
+   parent carries no Type label", since the parent may now carry an issue type.
+2. **The one behavioural change.** In the sentence before it, soft ordering belongs to
+   sub-issue order alone, since a tracker body no longer states an order. Replace the
+   sentence beginning "A blocker that is not an issue": a wait on a choice is a
+   blocked-by dependency on its `Decision`; a wait on a person, for work in a project,
+   is the tracker's `Needs from a person:` line; a "Blocked by: …" first line in a body
+   is used only for any other wait. Each keeps a deliberately parked issue reading as
+   parked rather than neglected.
+3. **What we deliberately don't label.** Replace the row for project / grouping
    labels, which points to Milestones: a campaign or a recurring programme of work is a
-   `Project`; milestones group a repository's releases.
+   `Project`; milestones group a repository's releases, since a milestone cannot span
+   repositories.
+
+## Amendments to QEP-3
+
+Carried here until acceptance, then applied to
+[QEP-3](qep-0003-repository-naming-and-types.md) as a substantive amendment in the
+landing pull request.
+
+1. **Type registry, Operations.** In the `project-{name}` row, "planning and decision
+   home for an initiative or program: roadmap, decision register, research, reports"
+   becomes "planning and decision home for an initiative or program: its tracker and
+   `Decision` issues, research, reports", since a plan and its decisions live in issues
+   and no repository keeps a roadmap or decision register. In the `task-{name}` row,
+   "work tracking stays in GitHub Projects" becomes "work tracking stays in tracker
+   issues".
 
 ## Alternatives considered
 
@@ -429,9 +499,10 @@ landing pull request.
   accumulated. A decision that must hold is enforced by a test or stated in
   `AGENTS.md`, with its reason beside it; the fuller reasoning stays with the
   `Decision` and the commit.
-- **Planning values as issue fields.** Rejected: the values were already declared in a
-  reviewed registry that every consumer reads, and a second home was left empty in
-  practice. The cost is that stage and priority are not visible on the issue itself.
+- **Planning values as issue fields, or the owner as the tracker's assignee.**
+  Rejected: the values were already declared in a reviewed registry that every consumer
+  reads, and a second home was left empty in practice. The cost is that the owner,
+  stage and priority are not visible on the issue itself.
 - **One task for each pull request.** Rejected: it was tried on one project, as 63
   tasks with 70 dependency links, and was regrouped as a process heavier than the work.
   A task is an outcome, and its pull requests are steps within it.
@@ -475,12 +546,12 @@ This appendix is normative. A line marked optional appears only when it applies.
 **Not doing**                                 ← optional
 - [what is out of scope]: [why]
 
-**Background:** [link to `docs/` or `research/`]   ← optional
-**Registry:** [link to the project's registry entry]   ← optional
+**Background:** [links to `docs/`, `research/` or related work]   ← optional
+**Registry:** [the project's slug, linked to its page where it has one]   ← optional
 
 ## Where we stand (verified YYYY-MM-DD)
 **Risk:** [why the project is off track]      ← only when it is
-**Needs from a person:** #N [who] [act], or none
+**Needs from a person:** #N [who] [act], or none   ← one line for each entry
 ```
 <!-- /qep-appendix -->
 
@@ -489,7 +560,8 @@ This appendix is normative. A line marked optional appears only when it applies.
 <!-- qep-appendix: shape-front-door -->
 ```markdown
 [What the programme is, one sentence.] [How its member projects fit together, one
-sentence.] Its member trackers are the sub-issues of this issue.
+sentence.] Its sub-issues are its member trackers, as the projects registry lists
+them, and any decision they share.
 
 **Background:** [link to `docs/` or `research/`]   ← optional
 ```
@@ -507,6 +579,7 @@ sentence.] Its member trackers are the sub-issues of this issue.
 
 **Why now:** [what waits on this]             ← optional
 **Needed by:** YYYY-MM-DD
+**Background:** [link to the analysis in `research/`]   ← optional
 ```
 <!-- /qep-appendix -->
 
@@ -514,21 +587,24 @@ sentence.] Its member trackers are the sub-issues of this issue.
 
 <!-- qep-appendix: shape-task -->
 ```markdown
+Blocked by: [an event that is not an issue, such as a release]   ← optional
 **Outcome:** [what changes, and for whom]
 
 **Done when**
 - [observable check]
 
+**How to verify:** [how a reviewer checks it]   ← optional
+**Who must act:** [who, and what]             ← optional
+**Background:** [link to `docs/` or `research/`]   ← optional
+
 **Steps**                                     ← optional
 - **S1** [what this pull request delivers]: [the check that ends it]
-  [files it may touch, and what it waits for]   ← optional
+  [the files it may touch]                    ← optional
+  Waits for: [the item and step, or the event]   ← optional
 
 **Open choice:** [the options, and a recommendation]   ← optional
 ```
 <!-- /qep-appendix -->
-
-How to verify, and who must act, may be added to a `Task` where they are needed. An
-issue adopted from a reporter keeps the reporter's text.
 
 **An example.** A `Project` body in full, for illustration only:
 
