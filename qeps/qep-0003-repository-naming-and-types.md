@@ -243,11 +243,9 @@ would.
   checking, so renames ride on active maintenance rather than a campaign.
 - **Renames fix names; they never transmute types.** A repository that has outgrown
   its type is *succeeded* by a new repository of the right type and archived, never
-  renamed into the new type.
-- **A renamed prefix renames, it does not retype.** When this QEP renames a type's
-  prefix, the type's existing repositories keep their type and take the new prefix under
-  the policy above, opportunistically and each in its own tracker. Such a rename fixes a
-  name and transmutes nothing.
+  renamed into the new type. A prefix this QEP renames is a rename, not a change of
+  type: its repositories take the new prefix under the policy above and keep the old
+  one until then (`status-*` is the former `dashboard-*`).
 - **Rename and succession proposals are adjudicated against the published record**: a
   repo *planning* a series is not yet a repo *having* one.
 - **Concluded events are archived, not renamed.** Archiving makes them read-only
