@@ -5,6 +5,7 @@ author: "@mmcky"
 status: Accepted
 type: standard
 version: 2
+version-hash: f54a0c5  # stamped by CI; do not edit
 created: 2026-07-10
 discussion: https://github.com/QuantEcon/qeps/pull/7
 ---
