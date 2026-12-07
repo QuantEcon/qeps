@@ -4,7 +4,7 @@ title: Repository Naming and Types
 author: "@mmcky"
 status: Accepted
 type: standard
-version: 3
+version: 4
 version-hash: dec5f1b  # stamped by CI; do not edit
 created: 2026-07-10
 discussion: https://github.com/QuantEcon/qeps/pull/7
@@ -20,7 +20,7 @@ related: [6]
 | **Author**   | @mmcky                               |
 | **Status**   | Accepted                             |
 | **Type**     | standard                             |
-| **Version**  | 3                                    |
+| **Version**  | 4                                    |
 | **Created**  | 2026-07-10                           |
 | **Discussion** | [QuantEcon/qeps#7](https://github.com/QuantEcon/qeps/pull/7) |
 | **Related**  | [QEP-6](qep-0006-project-trackers-and-working-records.md) — where a project's plan and decisions live |
@@ -67,7 +67,7 @@ renames routine, and the conventions that tooling already depends on citable.
    dashes, not underscores; no capitals. (Names that are load-bearing elsewhere are
    exempt — see *Exemptions*.)
 2. **A dash prefix encodes the repository's type**: `{type}-{name}` (e.g.
-   `lecture-dp`, `status-translations`, `workspace-lectures`). Types are drawn from
+   `lecture-dp`, `dashboard-translations`, `workspace-lectures`). Types are drawn from
    the [type registry](#type-registry).
 3. **A dot suffix encodes a variant or companion of the same content**:
    `{repo}.{variant}`. Established suffixes:
@@ -108,7 +108,7 @@ renames routine, and the conventions that tooling already depends on citable.
 5. **Name tokens pass the reversal test**: choose tokens so the name reads as natural
    English when expanded — singular inside compounds (`compliance-lecture-style` →
    "lecture-style compliance"), plural for whole-domain tokens
-   (`status-translations`). This settles singular/plural choices mechanically.
+   (`dashboard-translations`). This settles singular/plural choices mechanically.
 
 <span id="type-registry"></span>
 
@@ -136,7 +136,7 @@ a prefix match.
 
 **Operations** — the repositories through which the organization plans and runs its
 own work. Six types, each named for what the repository *does*: `project-*`
-**decides**, `workspace-*` **operates**, `status-*` **measures**, `reporter-*`
+**decides**, `workspace-*` **operates**, `dashboard-*` **measures**, `reporter-*`
 **narrates**, `task-*` **executes**, `compliance-*` **assesses** — never for how it
 runs or what starts it (`task-backups`, not `workflow-backups` or `cron-backups`).
 `action-*` joins this table as the shared automation building block; its name follows
@@ -146,7 +146,7 @@ runs or what starts it (`task-backups`, not `workflow-backups` or `cron-backups`
 |---|---|---|---|
 | `project-{name}` | planning and decision home for an initiative or program: its tracker and `Decision` issues ([QEP-6](qep-0006-project-trackers-and-working-records.md)), research, reports; no production code (may carry a minimal command bench — see boundary rules) | private | goal-scoped — lives and dies with its goal (initiatives end; programs run long) |
 | `workspace-{collection}` | cross-repo operating bench for a repo family: manifest + runner, humans executing across the set; never vendors content | private | fleet-scoped — persists as long as the family, and outlives every project that passes through it |
-| `status-{domain}` | machine-updated dashboard of facts about a domain: collector + versioned data + Pages site | public (typically) | domain-scoped — outlives any project |
+| `dashboard-{domain}` | machine-updated dashboard of facts about a domain: collector + versioned data + static site | either | domain-scoped — outlives any project |
 | `reporter-{name}` | read-only automation that observes org or web state and writes reports, digests or dashboard-adjacent narrative; needs read scopes (plus issue/PR comment) only | either | ongoing |
 | `task-{name}` | automation with write access to org resources, executing recurring org chores (backups, archival sweeps); the machinery that does a chore, not a task tracker — work tracking stays in tracker issues | either | ongoing |
 | `compliance-{domain}` | standing record of a domain's conformance with a named standard: rubric + runbook, findings and scores re-measured in place per pass; versioned history seeded from each absorbed audit | public (typically) | standard-scoped — durable while the standard is enforced |
@@ -154,9 +154,9 @@ runs or what starts it (`task-backups`, not `workflow-backups` or `cron-backups`
 
 Boundary rules:
 
-- **`status-*` holds the numbers; `project-*` holds the narrative.** A dashboard may
+- **`dashboard-*` holds the numbers; `project-*` holds the narrative.** A dashboard may
   incubate as hand-maintained tables inside a project repo; once a machine collects
-  the numbers on a cadence, it graduates to a `status-*` repo named for the *domain
+  the numbers on a cadence, it graduates to a `dashboard-*` repo named for the *domain
   it measures*, not the project that created it.
 - **A `project-*` repo is organized around a goal; a `workspace-*` repo around a
   fleet.** A project may carry a minimal command bench (manifest + runner) for the
@@ -166,10 +166,17 @@ Boundary rules:
   `reporter-*` observes and narrates with read scopes; `task-*` acts with write
   access to org resources. This makes the automation estate triage-able for security
   review directly from the repository list.
-- **`status-*` reports what machines observe; `compliance-*` records what a rubric
+- **`dashboard-*` reports what machines observe; `compliance-*` records what a rubric
   adjudicates.** Litmus test: a script with no human judgment could produce the
-  number → `status-`; publication requires reviewing findings, or the repo recommends
-  anything → `compliance-`. Adjudicated numbers never appear on a status dashboard.
+  number → `dashboard-`; publication requires reviewing findings, or the repo recommends
+  anything → `compliance-`. Adjudicated numbers never appear on a `dashboard-*` site. Facts a
+  person declares, such as the list of what is measured, may sit beside the numbers as
+  configuration changed only by review, but are never shown as measured.
+- **A `dashboard-*` repo is a dashboard; what serves dashboards is not.** Shared
+  tooling — a theme, a starter, a build step — takes the type of what it is
+  (`template-dashboard`, an action in `actions`), never the `dashboard-` prefix, which
+  would read as a dashboard *of* that tool. The directory of every dashboard is the
+  reserved singleton `dashboards`.
 - **The audit is the event; the compliance repo is the ledger.** A one-off
   examination publishes as `audit-{yyyy}-{mm}-{topic}` and freezes. When examinations
   acquire a cadence, an owner and a runbook, the standing record is a `compliance-*`
@@ -221,7 +228,7 @@ and nothing from a private repository may be public while its base is private.
 ### 4. Reserved names
 
 Singletons with an org-wide role, outside the prefix system: `meta`, `qeps`,
-`dashboard`, `manual`, `actions`, `lectures`, `skills`, `cli`, `website`,
+`dashboards`, `manual`, `actions`, `lectures`, `skills`, `cli`, `website`,
 `grant-admin`, `grant-fundraising`, `admin`, `vault`, `governance`, `projects`,
 `.github`. New singletons should be rare and need a stronger reason than a new prefix
 would.
@@ -236,7 +243,9 @@ would.
   checking, so renames ride on active maintenance rather than a campaign.
 - **Renames fix names; they never transmute types.** A repository that has outgrown
   its type is *succeeded* by a new repository of the right type and archived, never
-  renamed into the new type.
+  renamed into the new type. A prefix this QEP renames is a rename, not a change of
+  type: its repositories take the new prefix under the policy above and keep the old
+  one until then (`status-*` is the former `dashboard-*`).
 - **Rename and succession proposals are adjudicated against the published record**: a
   repo *planning* a series is not yet a repo *having* one.
 - **Concluded events are archived, not renamed.** Archiving makes them read-only
@@ -281,10 +290,17 @@ would.
   runs, on 21 of its cases, produced 577 MB of output, against 16 MB for all 79
   cases), so every run would carry the pool of past results, and a versioned
   benchmark's history would fill with run records.
-- **Folding conformance records into `status-*`, or de-dating `audit-*` into a living
-  series.** Rejected: `status-*`'s promise is *re-run the collector, get the same
+- **Folding conformance records into `dashboard-*`, or de-dating `audit-*` into a living
+  series.** Rejected: `dashboard-*`'s promise is *re-run the collector, get the same
   number*, and rubric-adjudicated scores behind that prefix would launder opinion as
   fact; an audit is an event even when it recurs. The living thing is the ledger:
   `compliance-*`.
   ([discussion](https://github.com/QuantEcon/qeps/pull/7#issuecomment-5421261197))
+- **Keeping `status-*` as the prefix of the measuring type.** Rejected: the type is read
+  through a directory of dashboards, where *dashboard* is the word a reader meets, and it
+  now covers views that *status* misdescribes, such as analytics and build telemetry.
+  The rename keeps the type's promise unchanged.
+- **Naming the directory of dashboards by its domain, under *Exemptions*.** Rejected:
+  the directory is an organization-wide singleton whose role outlives any one address, so
+  it takes a reserved name rather than its host's.
 
