@@ -4,7 +4,7 @@ title: Repository Naming and Types
 author: "@mmcky"
 status: Accepted
 type: standard
-version: 4
+version: 5
 version-hash: 12f4f87  # stamped by CI; do not edit
 created: 2026-07-10
 discussion: https://github.com/QuantEcon/qeps/pull/7
@@ -20,7 +20,7 @@ related: [6]
 | **Author**   | @mmcky                               |
 | **Status**   | Accepted                             |
 | **Type**     | standard                             |
-| **Version**  | 4                                    |
+| **Version**  | 5                                    |
 | **Created**  | 2026-07-10                           |
 | **Discussion** | [QuantEcon/qeps#7](https://github.com/QuantEcon/qeps/pull/7) |
 | **Related**  | [QEP-6](qep-0006-project-trackers-and-working-records.md) — where a project's plan and decisions live |
@@ -34,8 +34,9 @@ and defines:
   encodes a *variant* of the same content;
 - a **registry** of type prefixes, each with its meaning, default visibility, and
   lifecycle;
-- a **naming rule for published software packages and forks** — they keep the name the
-  ecosystem knows them by, unprefixed;
+- a **naming rule for software** — a published package or a fork keeps the name its
+  ecosystem knows it by, and a software project that stands on its own keeps its own,
+  unprefixed;
 - a convention for **teaching events**, the organization's largest family with no
   naming convention at all; and
 - a **migration and archival policy** — new repositories must comply; existing ones
@@ -189,7 +190,7 @@ Boundary rules:
 |---|---|---|---|
 | `test-{name}` | test double or CI target for tooling, pilot-scoped or standing (`test-cli` is a standing target for `cli`) | either | pilot-scoped doubles are archived when the pilot ends; a standing target lives as long as the tooling it tests |
 | `template-{name}` | template repository | public | living |
-| `tool-{name}` | internal, unpublished tooling — scripts and benches that are not installable and not meant to be; a tool published to an ecosystem takes its package name instead (*Exemptions*) | either | living |
+| `tool-{name}` | internal, unpublished tooling — scripts and benches that are not installable and not meant to be; a tool that is published, or that stands on its own, keeps its own name instead (*Exemptions*) | either | living |
 | `contractor-{name}` | payment artifacts for an individual RA/contractor | private | per engagement |
 | `audit-{yyyy}-{mm}-{topic}` | dated point-in-time audit | public (typically) | frozen once published; archived once absorbed into a `compliance-*` ledger (see boundary rules) |
 | `benchmark-{topic}` | benchmark dataset / evaluation harness (+ `.results` run records, temporary hosts) | either | living |
@@ -219,8 +220,16 @@ and nothing from a private repository may be public while its base is private.
   General, …): `QuantEcon.py`, `GameTheory.jl`, `sphinx-tojupyter`. This is a forward
   rule for new packages, not merely grandfathering: install commands, badges and
   citations depend on the repo and registry names agreeing. (`action-*` is the same
-  principle for the Actions marketplace; internal unpublished tooling is `tool-*`,
-  see the *Type registry*.)
+  principle for the Actions marketplace.)
+- **A software project that stands on its own keeps its own name, unprefixed**, even when
+  no registry publishes it: an application, a hosted tool with no domain of its own, or a
+  package that people install from its repository. That name is what its users, its
+  documentation and its install command use, and a prefix would say only that it is
+  software. The rest of the *Naming grammar* still applies, because no registry fixes the
+  name, and the name does not borrow a prefix from the *Type registry*, which a reader
+  would take at its word. Software that a registered type describes takes that type,
+  which says what it is for: automation that reports on the organization is a
+  `reporter-*`, and scripts that are not installable are a `tool-*`.
 - **Forks** keep the upstream name (`mystmd`, `gametracer`).
 - **Deployed web properties** are named by their domain
   (`atlas.quantecon.org`; the dots here are the domain's, not variant suffixes).
