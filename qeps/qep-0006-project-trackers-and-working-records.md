@@ -4,7 +4,7 @@ title: Project Trackers and Working Records
 author: "@mmcky"
 status: Accepted
 type: standard
-version: 0
+version: 1
 version-hash: dec5f1b  # stamped by CI; do not edit
 related: [2, 3]
 created: 2026-11-17
@@ -20,6 +20,7 @@ discussion: https://github.com/QuantEcon/qeps/pull/44
 | **Author**   | @mmcky                                                             |
 | **Status**   | Accepted                                                           |
 | **Type**     | standard                                                           |
+| **Version**  | 1                                                                  |
 | **Created**  | 2026-11-17                                                         |
 | **Related**  | [QEP-2](qep-0002-standard-github-labels.md) — labels classify the content of an issue, types its role; [QEP-3](qep-0003-repository-naming-and-types.md) — a `project-*` repository keeps its plan in its tracker |
 | **Discussion** | [QuantEcon/qeps#44](https://github.com/QuantEcon/qeps/pull/44) — the draft, its evidence and its review |
@@ -37,6 +38,8 @@ knowledge. It rests on one idea: every fact has one home.
 - **A working session leaves behind one handover and no other notes:** the pull
   request's description, or a file on the work branch that never reaches the default
   branch.
+- **Two repositories, `projects` and `vault`, may keep the history of the work,** apart
+  from the repositories where it is done.
 
 ## Motivation
 
@@ -121,12 +124,18 @@ a type.
   open pull request that names it, is taken. A claim that has gone quiet may be taken
   over after a comment on the item.
 - **Sequence is never encoded in a title.** Reordering moves an item and never renames
-  it. Titles state outcomes.
+  it, so a title carries no number, letter or phase that gives its place. Titles state
+  outcomes.
+- **A title may say in words what the item waits for, or what waits for it,** but only
+  where a dependency records the same wait: *Remove the old builder once every series has
+  moved*. Such a title stays true when the list is reordered, and tells a reader of the
+  list why the item comes where it does.
 
 ### Constraints are dependencies
 
 When one item cannot start until another closes, that is recorded as a native
-blocked-by dependency, never in prose, so that people and tooling read the same link.
+blocked-by dependency, never in prose, so that people and tooling read the same link. A
+title may repeat it in words (see *A project is one tracker issue*).
 A wait that holds only one step of a task, or that waits on one step of another task,
 is written in the step instead (see *Steps*), because a dependency blocks the whole
 task until the whole other task closes.
@@ -214,6 +223,11 @@ than the person doing the work must make.
   blocks.
 - **Work that cannot start before the choice is blocked by it,** with a native
   dependency.
+- **It says when the choice is needed.** That is a date, where there is one. Where
+  there is none yet, it is the event that needs the choice, such as a release, because an
+  invented date reads like a real one. If an issue tracks the event, the line links it.
+  A date may be counted from an event, as in *14 days after #12 closes*. The line need
+  not add that there is no date yet. Once the date is known, it replaces the event.
 - **The ruling is the decider's own comment,** and the issue is closed when it is
   posted. An agent never writes a ruling, so that every ruling is one a person made and
   answers for.
@@ -307,6 +321,12 @@ When a body grows long:
   to its first comment or to a file under `research/`.
 - **A `Task`** moves its background to `docs/` or `research/`. It is not split to
   make it shorter (see *Alternatives considered*).
+- **A `Task` that asks for a review done in the issue itself** may hold what the reviewer
+  has to check and how to answer, with any boxes to tick, because there it is the work
+  and not its background, and the reviewer needs one page to work from. It goes under
+  the heading `## For the reviewer`, after the rest of the shape, so that the outcome and
+  the done-when are read first. For a review done anywhere else, the body says only how
+  to verify.
 
 ### The status block
 
@@ -356,8 +376,8 @@ handover for work that has no branch (see *Handover*).
 Working records are the notes a team and its agents write while working: plans, session
 logs, hand-offs and decision records.
 
-A repository keeps no folder of them on its default branch. Each kind of working
-knowledge has one home instead:
+A repository keeps no folder of them on its default branch, except as *Repositories that
+keep history* allows. Each kind of working knowledge has one home instead:
 
 | Content | Home | Rule |
 |---|---|---|
@@ -403,6 +423,22 @@ force. These rules follow:
 - **Earlier notes and decision records are context, not constraints.** A ruled
   `Decision` stands until a new one reverses it. Where the code or the task points to a
   better choice, an agent proposes it.
+
+### Repositories that keep history
+
+Two repositories, `projects` and `vault`, may keep the history of the organisation's
+work: what was done and decided, when and why, and the sources for it. They are the
+exception to *Working records*, because history kept apart from the work does not fill a
+session's context there or pass for a rule in force. This section covers only the
+history they hold:
+
+- **It gives no current state of a project.** A project's plan, state and dates, and what
+  is next, stay where the rest of this QEP puts them.
+- **Nothing in it is an instruction to an agent,** apart from the repository's own
+  `AGENTS.md` and the documents that file links.
+- **No session elsewhere has to read it before starting work.**
+- **It may repeat what an issue or a pull request records.** Where they differ, the issue
+  or the pull request prevails.
 
 ### Configuration in `.qe/`
 
@@ -540,7 +576,7 @@ them, and any decision they share.
 - **B** [what it is]: [what follows for the work that waits]
 
 **Why now:** [what waits on this]             ← optional
-**Needed by:** YYYY-MM-DD
+**Needed by:** [YYYY-MM-DD, or where there is no date yet, the event or a time counted from it]
 **Background:** [link to the analysis in `research/`]   ← optional
 ```
 <!-- /qep-appendix -->
@@ -565,6 +601,9 @@ Blocked by: [a wait no dependency can show, such as a release]   ← optional
   Waits for: [the item and step, or the event]   ← optional
 
 **Open choice:** [the options, and a recommendation]   ← optional
+
+## For the reviewer                           ← optional
+[what the reviewer has to check and how to answer, where the review is done in this issue]
 ```
 <!-- /qep-appendix -->
 
